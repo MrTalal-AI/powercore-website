@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="resources.css">
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="apple-inspired.css">
+  <link rel="stylesheet" href="container-scene.css">
 </head>
 <body>
   <header class="site-header">
@@ -63,15 +64,37 @@
           </div>
           <div class="hero-note"><span class="note-line"></span><span>من الصين إلى المملكة العربية السعودية</span></div>
         </div>
-        <div class="hero-art" aria-label="رحلة تجارية تربط الصين بالسعودية">
+        <div class="hero-art" role="img" aria-label="حاوية شحن في رحلة من الصين إلى السعودية">
           <div class="art-glow"></div>
           <div class="route route-back"></div><div class="route route-front"></div>
-          <div class="pin pin-china"><span class="pin-dot"></span><span class="pin-label">الصين</span></div>
-          <div class="pin pin-saudi"><span class="pin-dot"></span><span class="pin-label">السعودية</span></div>
-          <div class="cargo-card">
-            <div class="cargo-top"><span class="cargo-icon">✦</span><span>رحلة أعمالك</span><span class="live-dot"></span></div>
-            <div class="cargo-path"><span>الصين</span><span class="path-line"><i></i><i></i><i></i><span class="path-runner" aria-hidden="true"></span></span><span>السعودية</span></div>
-            <div class="cargo-caption">من أول خطوة… إلى وصول شحنتك</div>
+          <div class="container-scene" data-cargo-scene aria-hidden="true">
+            <svg class="container-model" viewBox="0 0 520 400" role="presentation" focusable="false">
+              <defs>
+                <linearGradient id="cargo-side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34c5c4"/><stop offset="1" stop-color="#1397ad"/></linearGradient>
+                <linearGradient id="cargo-end" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#197f9d"/><stop offset="1" stop-color="#115777"/></linearGradient>
+                <linearGradient id="cargo-roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e4d5"/><stop offset="1" stop-color="#50c3c2"/></linearGradient>
+                <linearGradient id="cargo-glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#eaffff" stop-opacity=".48"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <filter id="cargo-shadow" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+                <clipPath id="cargo-front-clip"><polygon points="104,153 341,105 341,285 104,335"/></clipPath>
+              </defs>
+              <ellipse cx="270" cy="345" rx="186" ry="22" fill="#06182b" opacity=".38" filter="url(#cargo-shadow)"/>
+              <path d="M104 153 341 105 422 151 185 202Z" fill="url(#cargo-roof)" stroke="#c3f2e7" stroke-opacity=".68" stroke-width="2"/>
+              <path d="M104 153 341 105 341 285 104 335Z" fill="url(#cargo-side)" stroke="#89e1d4" stroke-opacity=".7" stroke-width="2"/>
+              <path d="M341 105 422 151 422 329 341 285Z" fill="url(#cargo-end)" stroke="#61b9bf" stroke-opacity=".68" stroke-width="2"/>
+              <g clip-path="url(#cargo-front-clip)" fill="none" stroke="#b9f1df" stroke-opacity=".43" stroke-width="3">
+                <path d="m122 149 0 183"/><path d="m141 145 0 183"/><path d="m160 141 0 183"/><path d="m179 137 0 183"/><path d="m198 133 0 183"/><path d="m217 129 0 183"/><path d="m236 125 0 183"/><path d="m255 121 0 183"/><path d="m274 117 0 183"/><path d="m293 113 0 183"/><path d="m312 109 0 183"/><path d="m331 105 0 183"/>
+                <path d="M105 175 341 127" stroke="#e1fff1" stroke-opacity=".2"/><path d="M104 311 341 261" stroke="#0b7189" stroke-opacity=".25"/>
+                <path d="M195 202 195 332" stroke="url(#cargo-glint)" stroke-width="24" opacity=".3"/>
+              </g>
+              <path d="m351 112 61 35v170l-61-33z" fill="#126887" fill-opacity=".48" stroke="#65bdc2" stroke-opacity=".72" stroke-width="2"/>
+              <path d="m381 129 0 165M352 197l59 34M352 208l59 34" fill="none" stroke="#a0dfe0" stroke-opacity=".56" stroke-width="2"/>
+              <path d="m356 116 9 5v162l-9-5zM402 142l8 5v162l-8-5z" fill="#82d5ce" fill-opacity=".45"/>
+              <path d="m110 151 231-47 81 46" fill="none" stroke="#e2fff4" stroke-opacity=".72" stroke-width="3"/>
+              <path d="m102 338 244-51 88 48" fill="none" stroke="#0a4a68" stroke-opacity=".68" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#d8f7eb"><circle cx="116" cy="343" r="4"/><circle cx="340" cy="296" r="4"/><circle cx="414" cy="336" r="4"/></g>
+            </svg>
+            <div class="container-route-label route-label-origin"><span class="route-pulse"></span><span data-ar="من الصين" data-en="FROM CHINA">من الصين</span></div>
+            <div class="container-route-label route-label-destination"><span class="route-pulse"></span><span data-ar="إلى السعودية" data-en="TO SAUDI ARABIA">إلى السعودية</span></div>
           </div>
           <div class="floating-badge badge-quality"><span class="badge-mark">✓</span><span><b>جودة تتابعها</b><small>من المصدر</small></span></div>
           <div class="floating-badge badge-service"><span class="badge-mark">↗</span><span><b>حلول متكاملة</b><small>تحت سقف واحد</small></span></div>
