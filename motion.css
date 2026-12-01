@@ -40,6 +40,20 @@
   animation-delay: 900ms;
 }
 
+.path-line .path-runner {
+  position: absolute;
+  z-index: 1;
+  top: -3px;
+  inset-inline-start: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d5e44a;
+  box-shadow: 0 0 0 4px rgba(213, 228, 74, .16), 0 0 12px rgba(40, 179, 183, .55);
+  opacity: 0;
+  animation: cargo-dispatch 5.2s cubic-bezier(.4, 0, .2, 1) 1.2s infinite;
+}
+
 .main-nav.open > * {
   animation: menu-item-in 300ms var(--motion-ease) both;
 }
@@ -138,6 +152,24 @@
   50% { box-shadow: 0 0 0 12px rgba(213, 228, 74, .04), 0 0 23px rgba(213, 228, 74, .7); }
 }
 
+@keyframes cargo-dispatch {
+  0%, 12% { opacity: 0; transform: translateX(0) scale(.7); }
+  22% { opacity: 1; transform: translateX(-3px) scale(1); }
+  76% { opacity: 1; transform: translateX(-94px) scale(1); }
+  90%, 100% { opacity: 0; transform: translateX(-94px) scale(.7); }
+}
+
+[dir="ltr"] .path-line .path-runner {
+  animation-name: cargo-dispatch-ltr;
+}
+
+@keyframes cargo-dispatch-ltr {
+  0%, 12% { opacity: 0; transform: translateX(0) scale(.7); }
+  22% { opacity: 1; transform: translateX(3px) scale(1); }
+  76% { opacity: 1; transform: translateX(94px) scale(1); }
+  90%, 100% { opacity: 0; transform: translateX(94px) scale(.7); }
+}
+
 @keyframes menu-item-in {
   from { opacity: 0; transform: translateY(-5px); }
   to { opacity: 1; transform: translateY(0); }
@@ -161,6 +193,10 @@
   .motion-enabled .motion-reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .path-line .path-runner {
+    display: none;
   }
 
   .project-entry:hover,
