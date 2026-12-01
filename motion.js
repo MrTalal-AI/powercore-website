@@ -1,5 +1,35 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let progressFrame = 0;
+  const updatePageProgress = () => {
+    progressFrame = 0;
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollableHeight * 100)) : 0;
+    document.documentElement.style.setProperty('--page-progress', `${progress}%`);
+  };
+  const schedulePageProgress = () => {
+    if (!progressFrame) progressFrame = window.requestAnimationFrame(updatePageProgress);
+  };
+  window.addEventListener('scroll', schedulePageProgress, { passive: true });
+  window.addEventListener('resize', schedulePageProgress, { passive: true });
+  updatePageProgress();
+
+  const journeySteps = [...document.querySelectorAll('.journey-step')];
+  if (journeySteps.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
+    const journeyObserver = new IntersectionObserver((entries) => {
+      const visibleSteps = entries.filter((entry) => entry.isIntersecting);
+      if (!visibleSteps.length) return;
+      const currentStep = visibleSteps.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0].target;
+      journeySteps.forEach((step) => {
+        const active = step === currentStep;
+        step.classList.toggle('is-current', active);
+        if (active) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+    }, { threshold: [0.2, 0.45, 0.7], rootMargin: '-30% 0px -38% 0px' });
+    journeySteps.forEach((step) => journeyObserver.observe(step));
+  }
+
   const cargoScene = document.querySelector('[data-cargo-scene]');
   const heroSection = cargoScene?.closest('.hero');
 
