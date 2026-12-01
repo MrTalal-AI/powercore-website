@@ -200,6 +200,9 @@
   }
 
   .project-entry:hover,
+  .showcase-card:hover,
+  .showcase-card:hover .showcase-photo img,
+  .project-entry:hover .project-visual img,
   .insight-points section:hover,
   .service-card:hover .service-icon,
   .audience-card:hover .audience-icon,

@@ -95,6 +95,11 @@ body { background: var(--pc-paper); }
 
 .showcase { background: #fff; }
 .showcase-card { border-radius: 20px; overflow: hidden; }
+.showcase-photo { isolation: isolate; background: #dfe7e7; }
+.showcase-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 850ms cubic-bezier(.2,.7,.2,1); }
+.showcase-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg,rgba(10,31,48,.12),transparent 42%,rgba(10,31,48,.2)); }
+.photo-index { position: absolute; z-index: 2; inset-inline-start: 15px; bottom: 14px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(14,38,58,.38); color: #fff; font-size: 10px; letter-spacing: .12em; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.showcase-card:hover .showcase-photo img { transform: scale(1.045); }
 .showcase-filter { padding: 9px 16px; border-radius: 999px; font-size: 11px; }
 .showcase-heading, .case-heading { margin-bottom: 40px; }
 .case-card { border-radius: 22px; overflow: hidden; border: 1px solid var(--pc-line); box-shadow: 0 8px 28px rgba(17,43,74,.035); }
