@@ -1,8 +1,8 @@
 const menuToggle=document.querySelector('.menu-toggle');
 const mainNav=document.querySelector('.main-nav');
 const siteHeader=document.querySelector('.site-header');
-const closeMenu=()=>{mainNav.classList.remove('open');siteHeader.classList.remove('menu-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label',window.siteLocale==='en'?'Open menu':'فتح القائمة')};
-menuToggle.addEventListener('click',()=>{const isOpen=mainNav.classList.toggle('open');siteHeader.classList.toggle('menu-open',isOpen);menuToggle.setAttribute('aria-expanded',String(isOpen));menuToggle.setAttribute('aria-label',window.siteLocale==='en'?(isOpen?'Close menu':'Open menu'):(isOpen?'إغلاق القائمة':'فتح القائمة'))});
+const closeMenu=()=>{mainNav.classList.remove('open');siteHeader.classList.remove('menu-open');document.body.classList.remove('menu-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label',window.siteLocale==='en'?'Open menu':'فتح القائمة')};
+menuToggle.addEventListener('click',()=>{const isOpen=mainNav.classList.toggle('open');siteHeader.classList.toggle('menu-open',isOpen);document.body.classList.toggle('menu-open',isOpen);menuToggle.setAttribute('aria-expanded',String(isOpen));menuToggle.setAttribute('aria-label',window.siteLocale==='en'?(isOpen?'Close menu':'Open menu'):(isOpen?'إغلاق القائمة':'فتح القائمة'))});
 mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mainNav.classList.contains('open')){closeMenu();menuToggle.focus()}});
 document.getElementById('year').textContent=new Date().getFullYear();
