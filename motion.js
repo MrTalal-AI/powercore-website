@@ -70,19 +70,28 @@
   revealTargets.forEach((element) => observer.observe(element));
 })();
 
-// Homepage: section headings rise out of a clip-path mask on scroll.
+// Section headings rise out of a clip-path mask on scroll.
 // The class is applied here, never in HTML, and no text node is touched,
 // so the site's language switcher keeps working.
 (() => {
-  if (!document.body || !document.body.classList.contains('home-page')) return;
+  if (!document.body) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const headings = [...document.querySelectorAll('.home-page ' + [
-    ':is(.intro-main, .audiences-heading, .journey-heading, .section-heading,',
-    '.showcase-heading, .case-heading, .knowledge-heading, .trust-heading,',
-    '.assistant-intro, .faq-intro, .followup-heading, .quote-copy,',
-    '.privacy-heading, .process) h2'
-  ].join(' '))];
+  // Wrapped in :is() so the list only ever scopes the body, never matches it.
+  const innerPages = ':is(.service-detail-page, .projects-page, .insights-page, .not-found-page)';
+  const scope = document.body.classList.contains('home-page')
+    ? '.home-page ' + [
+      ':is(.intro-main, .audiences-heading, .journey-heading, .section-heading,',
+      '.showcase-heading, .case-heading, .knowledge-heading, .trust-heading,',
+      '.assistant-intro, .faq-intro, .followup-heading, .quote-copy,',
+      '.privacy-heading, .process) h2'
+    ].join(' ')
+    :
+    document.body.matches(innerPages) ? `${innerPages} h2` : '';
+
+  if (!scope) return;
+
+  const headings = [...document.querySelectorAll(scope)];
 
   if (!headings.length) return;
 
