@@ -15,11 +15,13 @@
   updatePageProgress();
 
   const journeySteps = [...document.querySelectorAll('.journey-step')];
-  if (journeySteps.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
+  if (journeySteps.length && 'IntersectionObserver' in window) {
     const journeyObserver = new IntersectionObserver((entries) => {
       const visibleSteps = entries.filter((entry) => entry.isIntersecting);
       if (!visibleSteps.length) return;
       const currentStep = visibleSteps.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0].target;
+      const journeyScene = document.querySelector('[data-journey-scene]');
+      if (journeyScene) journeyScene.dataset.stage = currentStep.dataset.stage;
       journeySteps.forEach((step) => {
         const active = step === currentStep;
         step.classList.toggle('is-current', active);
