@@ -7,6 +7,7 @@ const pages = [
   'projects.html',
   'insights.html',
   '404.html',
+  'compare/index.html',
   'services/certificates-licenses.html',
   'services/china-visit.html',
   'services/customs-clearance.html',
