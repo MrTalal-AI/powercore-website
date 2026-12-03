@@ -35,6 +35,7 @@ scene.add(rimLight);
 
 const container = new THREE.Group();
 container.scale.setScalar(1.3);
+container.position.x = -2.8;
 scene.add(container);
 const model = new THREE.Group();
 container.add(model);
@@ -133,6 +134,8 @@ const resize = () => {
     camera.position.set(camera.aspect < 0.9 ? 5.5 : 4.8, 2.8, camera.aspect < 0.9 ? 7.5 : 5.8);
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
+    container.position.x = camera.aspect < 0.9 ? 0 : -2.8;
+    container.scale.setScalar(camera.aspect < 0.9 ? 0.94 : 1.3);
   }
 };
 
@@ -141,7 +144,7 @@ const render = () => {
   if (!visible || document.hidden) return;
   container.rotation.y = baseYaw + state.scroll * Math.PI * 0.38 + state.pointerX * 0.11;
   container.rotation.x = basePitch + state.pointerY * 0.07;
-  container.position.y = reducedMotion.matches ? 0 : Math.sin(state.float) * 0.045;
+  container.position.y = (camera.aspect < 0.9 ? 0.72 : 0) + (reducedMotion.matches ? 0 : Math.sin(state.float) * 0.045);
   resize();
   renderer.render(scene, camera);
 };
@@ -149,17 +152,19 @@ const requestRender = () => {
   if (!frame && visible && !document.hidden) frame = window.requestAnimationFrame(render);
 };
 
-gsap.to(state, {
-  scroll: 1,
-  ease: 'none',
-  scrollTrigger: {
-    trigger: hero,
-    start: 'top top',
-    end: 'bottom top',
-    scrub: 0.8,
-    onUpdate: requestRender
-  }
-});
+if (!reducedMotion.matches) {
+  gsap.to(state, {
+    scroll: 1,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: hero,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 0.8,
+      onUpdate: requestRender
+    }
+  });
+}
 
 if (!reducedMotion.matches) {
   gsap.to(state, {
