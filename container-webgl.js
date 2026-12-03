@@ -38,7 +38,12 @@
       float rib = 0.94 + 0.06 * cos(vPosition.x * 48.0);
       float sweep = pow(max(0.0, 1.0 - abs(fract((vPosition.x + uTime * 0.19) * 0.29) - 0.5) * 8.0), 12.0);
       float rim = pow(1.0 - max(dot(normal, vec3(0.0, 0.0, 1.0)), 0.0), 2.1);
+      float sidePanel = step(1.54, abs(vPosition.x));
+      float doorRidges = 0.92 + 0.08 * cos(vPosition.z * 25.0);
+      float doorSeam = 1.0 - smoothstep(0.012, 0.025, abs(vPosition.z));
       vec3 color = vColor * (0.34 + diffuse * 0.76) * rib;
+      color *= mix(1.0, doorRidges, sidePanel);
+      color += vec3(0.16, 0.58, 0.62) * sidePanel * doorSeam * 0.28;
       color += vec3(0.18, 0.86, 0.81) * (sweep * 0.15 + rim * 0.08);
       gl_FragColor = vec4(color, 1.0);
     }
@@ -100,7 +105,7 @@
   const frequency = 25;
   const colors = {
     front: [0.05, 0.52, 0.61],
-    side: [0.045, 0.27, 0.39],
+    side: [0.07, 0.38, 0.48],
     roof: [0.28, 0.74, 0.69],
     shadow: [0.025, 0.17, 0.25]
   };
@@ -220,7 +225,7 @@
   let resizeObserver;
   let pointerX = 0;
   let pointerY = 0;
-  let yaw = -0.5;
+  let yaw = -0.76;
   let pitch = 0.24;
   let targetYaw = yaw;
   let targetPitch = pitch;
@@ -280,14 +285,14 @@
     const bounds = stage.getBoundingClientRect();
     pointerX = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
     pointerY = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
-    targetYaw = -0.5 + pointerX * 0.18;
+    targetYaw = -0.76 + pointerX * 0.18;
     targetPitch = 0.24 - pointerY * 0.12;
     requestDraw();
   };
   stage.addEventListener('pointermove', updatePointer, { passive: true });
   stage.addEventListener('pointerleave', () => {
     pointerX = 0; pointerY = 0;
-    targetYaw = -0.5; targetPitch = 0.24;
+    targetYaw = -0.76; targetPitch = 0.24;
     requestDraw();
   }, { passive: true });
   window.addEventListener('resize', requestDraw, { passive: true });
