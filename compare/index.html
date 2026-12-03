@@ -37,6 +37,7 @@
     </nav>
     <a class="btn btn-solid" href="#contact">اطلب عرض سعر <span aria-hidden="true">←</span></a>
   </div>
+  <div class="progress" aria-hidden="true"><i data-progress></i></div>
 </header>
 
 <main>
@@ -53,6 +54,18 @@
         <a class="btn btn-solid" href="#contact">اطلب عرض سعر <span aria-hidden="true">←</span></a>
         <a class="btn btn-line" href="#services">اطّلع على الخدمات</a>
       </div>
+      <div class="hero-route" aria-hidden="true">
+        <span class="route-end">الصين</span>
+        <svg viewBox="0 0 640 120" preserveAspectRatio="none" focusable="false">
+          <path class="route-line" d="M596 96 C 470 22, 330 18, 214 66 S 78 112, 44 44" />
+          <circle class="route-dot" r="4" cx="0" cy="0">
+            <animateMotion dur="13s" repeatCount="indefinite" rotate="auto"
+              path="M596 96 C 470 22, 330 18, 214 66 S 78 112, 44 44" />
+          </circle>
+        </svg>
+        <span class="route-end">السعودية</span>
+      </div>
+
       <dl class="hero-facts">
         <div><dt>المنشأ</dt><dd>الصين</dd></div>
         <div><dt>الوجهة</dt><dd>السعودية</dd></div>
@@ -273,5 +286,6 @@
   </div>
 </footer>
 
+<script src="compare.js" defer></script>
 </body>
 </html>

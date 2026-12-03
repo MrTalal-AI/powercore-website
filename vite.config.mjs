@@ -24,6 +24,7 @@ const staticFiles = [
   '404.js',
   'script.js',
   'motion.js',
+  'compare/compare.js',
   'projects.js',
   'insights.js',
   'services/service-language.js'
