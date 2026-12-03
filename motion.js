@@ -97,8 +97,9 @@
     let pending = false;
     headings.forEach((heading) => {
       if (heading.classList.contains('pc-in')) return;
-      const rect = heading.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.top < limit) heading.classList.add('pc-in');
+      // Also reveal anything already scrolled past, so an anchor jump or a
+      // restored scroll position can never leave a heading hidden.
+      if (heading.getBoundingClientRect().top < limit) heading.classList.add('pc-in');
       else pending = true;
     });
     // Nothing left to watch: drop the listeners instead of scrolling for nothing.

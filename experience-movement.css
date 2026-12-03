@@ -450,6 +450,10 @@
   .privacy-heading, .process) h2 { font-size: var(--pc-h2); line-height: 1.22; }
 .home-page h3 { font-family: var(--pc-display); font-weight: 700; letter-spacing: 0; }
 
+/* styles.css still paints the journey tag as a light chip from the old card
+   design, which leaves its light text unreadable on the dark step card. */
+.home-page .journey-step .journey-tag { background: none; }
+
 /* Negative tracking is a Latin display habit; it breaks Arabic joins. */
 [dir="ltr"] .home-page .hero h1,
 [dir="ltr"] .home-page :is(.intro-main, .audiences-heading, .journey-heading, .section-heading,
@@ -481,7 +485,11 @@
 .home-page .pc-mask.pc-in { clip-path: inset(-6% -6% -10% -6%); transform: none; }
 
 @media (max-width: 900px) {
-  :root { --pc-h1: clamp(38px, 7.6vw, 62px); --pc-h2: clamp(30px, 4.9vw, 45px); }
+    :root { --pc-h1: clamp(38px, 7.6vw, 62px); --pc-h2: clamp(30px, 4.9vw, 45px); }
+
+  /* 100vw counts the scrollbar, which left the page 5px wider than the
+     screen; trimming the width keeps the overlay inside it. */
+  .home-page .main-nav { width: calc(100vw - 24px); }
 }
 
 @media (max-width: 600px) {
