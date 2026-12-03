@@ -69,3 +69,56 @@
 
   revealTargets.forEach((element) => observer.observe(element));
 })();
+
+// Homepage: section headings rise out of a clip-path mask on scroll.
+// The class is applied here, never in HTML, and no text node is touched,
+// so the site's language switcher keeps working.
+(() => {
+  if (!document.body || !document.body.classList.contains('home-page')) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const headings = [...document.querySelectorAll('.home-page ' + [
+    ':is(.intro-main, .audiences-heading, .journey-heading, .section-heading,',
+    '.showcase-heading, .case-heading, .knowledge-heading, .trust-heading,',
+    '.assistant-intro, .faq-intro, .followup-heading, .quote-copy,',
+    '.privacy-heading, .process) h2'
+  ].join(' '))];
+
+  if (!headings.length) return;
+
+  headings.forEach((heading) => heading.classList.add('pc-mask'));
+
+  // Position checks instead of IntersectionObserver: Chrome counts an
+  // element's own clip-path as clipped, so an observer would never fire.
+  let frame = 0;
+
+  function reveal() {
+    const limit = (window.innerHeight || 0) * 0.88;
+    let pending = false;
+    headings.forEach((heading) => {
+      if (heading.classList.contains('pc-in')) return;
+      const rect = heading.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < limit) heading.classList.add('pc-in');
+      else pending = true;
+    });
+    // Nothing left to watch: drop the listeners instead of scrolling for nothing.
+    if (!pending) stopWatching();
+  }
+
+  function schedule() {
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      reveal();
+    });
+  }
+
+  function stopWatching() {
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', schedule);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  reveal();
+})();
