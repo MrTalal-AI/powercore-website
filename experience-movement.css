@@ -490,21 +490,23 @@
    headings, Arabic-safe tracking, and the same mask reveal on the section
    headings. Sizes stay with each page's own layout rules.
    ------------------------------------------------------------------ */
-:is(.service-detail-page, .projects-page, .insights-page, .not-found-page) :is(h1, h2) {
+/* body:is(...) outranks the single-class page rules (.projects-hero h1 and
+   friends) whatever order the bundler emits the stylesheets in. */
+body:is(.service-detail-page, .projects-page, .insights-page, .not-found-page) :is(h1, h2) {
   font-family: var(--pc-display);
   font-weight: 800;
   letter-spacing: 0;
   text-wrap: balance;
 }
-:is(.service-detail-page, .projects-page, .insights-page, .not-found-page) h3 {
+body:is(.service-detail-page, .projects-page, .insights-page, .not-found-page) h3 {
   font-family: var(--pc-display);
   font-weight: 700;
   letter-spacing: 0;
 }
 
 /* Negative tracking is a Latin display habit; it breaks Arabic joins. */
-[dir="ltr"] :is(.service-detail-page, .projects-page, .insights-page, .not-found-page) :is(h1, h2) { letter-spacing: -.025em; }
-[dir="ltr"] :is(.service-detail-page, .projects-page, .insights-page, .not-found-page) h3 { letter-spacing: -.02em; }
+[dir="ltr"] body:is(.service-detail-page, .projects-page, .insights-page, .not-found-page) :is(h1, h2) { letter-spacing: -.025em; }
+[dir="ltr"] body:is(.service-detail-page, .projects-page, .insights-page, .not-found-page) h3 { letter-spacing: -.02em; }
 
 @media (max-width: 900px) {
     :root { --pc-h1: clamp(38px, 7.6vw, 62px); --pc-h2: clamp(30px, 4.9vw, 45px); }
